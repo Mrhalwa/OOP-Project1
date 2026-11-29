@@ -653,5 +653,5 @@ public:
     Scrabble* getScrabble() const;
     TileRack* getRack() const;
     Character* getCharacter(int index) const;
-    #endif
 };
+#endif

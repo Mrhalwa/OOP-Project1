@@ -1687,8 +1687,18 @@ void GameEngine::showStatus()
 {
     if (detective != NULL)
     {
+        int remaining = detective->getRemainingTurns(maxTurns);
         cout << "Credibility: " << detective->getCredibility()
-             << " | Turns used: " << detective->getTurnsUsed() << endl;
+             << " | Turns used: " << detective->getTurnsUsed()
+             << " | Turns remaining: " << remaining << endl;
+    }
+    if (cottage != NULL)
+    {
+        int unsearched = cottage->getUnsearchedCount();
+        if (unsearched > 0)
+        {
+            cout << "Locations left to search: " << unsearched << endl;
+        }
     }
     if (rack != NULL)
     {
