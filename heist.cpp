@@ -876,6 +876,9 @@ string Cottage::getLocationName(int index) const
     }
     return "";
 }
+
+// Display the menu of locations in the cottage, showing their names and search status
+
 void Cottage::showMenu() const
 {
     cout << "====== Location Menu ======" << endl;
@@ -911,6 +914,9 @@ ostream &operator<<(ostream &out, const Cottage &cottage)
     }
     return out;
 }
+
+// ===========Implementation of the GameException class and its derived classes==========
+
 int GameException::wrongTurnAmount = 5;
 int GameException::wrongWordAmount = 10;
 GameException::GameException(string msg)
@@ -945,6 +951,9 @@ InvalidWordException::InvalidWordException(string msg)
     : GameException(msg)
 {
 }
+
+// Implementation of the InvalidWordException class method to get the penalty for a wrong word
+
 int InvalidWordException::getPenalty() const
 {
     return wrongWordAmount;
@@ -977,6 +986,9 @@ bool DataException::isFatal() const
 {
     return true;
 }
+
+// ===========Implementation of the GameEngine class==========
+
 const string GameEngine::ROLE_NAMES[7] = {
     "Cook",
     "Guard",
@@ -1034,6 +1046,9 @@ void ScoreBoard::append(string name, string result, int credibility, int turnsLe
     outFile << turnsLeft << "|" << underscoredRole << "|" << date << "\n";
     outFile.close();
 }
+
+// Implementation of the ScoreBoard class method to display the scores from the score board file
+
 void ScoreBoard::display() const
 {
     ifstream inFile("leader/scoreBoard.txt");
@@ -1093,6 +1108,9 @@ string ScoreBoard::getTodayDate() const
     dateStr = dateStr + (char)('0' + (year / 10)) + (char)('0' + (year % 10));
     return dateStr;
 }
+
+// Implementation of the GameEngine class methods for managing game state, input, and flow
+
 GameEngine::GameEngine()
 {
     state = Menu;
@@ -1237,6 +1255,9 @@ void GameEngine::showTitle()
 {
     cout << aboutText << endl;
 }
+
+// Implementation of the GameEngine class method to display the game rules
+
 void GameEngine::showRules()
 {
     cout << "====== THE LOCKER HEIST - RULES ======" << endl;
@@ -1288,6 +1309,9 @@ void GameEngine::mainMenuStep()
         break;
     }
 }
+
+// Implementation of the GameEngine class method to ask for the detective's name with validation
+
 string GameEngine::askDetectiveName()
 {
     while (true)
@@ -1337,6 +1361,9 @@ int GameEngine::findClueRecord(string role)
     }
     throw DataException("Clue record not found for culprit role.");
 }
+
+// Implementation of the GameEngine class method to create character objects based on the character table and assign the culprit
+
 void GameEngine::createCharacters()
 {
     string normCulprit = TextUtil::normalizeRole(culpritRole);
@@ -1424,6 +1451,9 @@ void GameEngine::clearGame()
         }
     }
 }
+
+// Implementation of the GameEngine class method to start a new game, initializing all necessary components
+
 void GameEngine::startNewGame()
 {
     clearGame();
@@ -1466,6 +1496,9 @@ void GameEngine::placeClue(Clue c)
         scrabble->place(c);
     }
 }
+
+// Implementation of the GameEngine class method to handle visiting a location, searching for clues, and updating the game state
+
 void GameEngine::visitLocation()
 {
     if (cottage == NULL)
@@ -1513,6 +1546,9 @@ void GameEngine::visitLocation()
         }
     }
 }
+
+// Implementation of the GameEngine class method to handle interviewing a character, collecting clues, and updating the game state
+
 void GameEngine::interviewPerson()
 {
     cout << "====== Character Menu ======" << endl;
@@ -1572,6 +1608,9 @@ void GameEngine::interviewPerson()
         }
     }
 }
+
+// Implementation of the GameEngine class method to display the current state of the Scrabble board
+
 void GameEngine::viewBoard()
 {
     if (scrabble != NULL)
@@ -1633,6 +1672,9 @@ void GameEngine::showStatus()
         scrabble->display();
     }
 }
+
+// Implementation of the GameEngine class method to handle forming a word from the Scrabble board, checking for correctness, and updating the game state
+
 void GameEngine::formWord()
 {
     if (scrabble == NULL)
@@ -1696,6 +1738,9 @@ void GameEngine::formWord()
         revealCulprit();
     }
 }
+
+// Implementation of the GameEngine class method to reveal the culprit's nationality based on the solved words and clue table
+
 void GameEngine::revealCulprit()
 {
     int clueIdx = findClueRecord(culpritRole);
@@ -1760,6 +1805,9 @@ void GameEngine::accuse()
         }
     }
 }
+
+// Implementation of the GameEngine class method to check if the player has lost the game based on credibility or turns used
+
 void GameEngine::checkLoseConditions()
 {
     if (state != Playing)
@@ -1778,6 +1826,9 @@ void GameEngine::checkLoseConditions()
         }
     }
 }
+
+// Implementation of the GameEngine class method to handle the end of the game, displaying results and updating the score board
+
 void GameEngine::endGame()
 {
     if (detective == NULL)
@@ -1830,6 +1881,8 @@ static int parseRulePenalty(const string& val, int fallback)
     }
     return fallback;
 }
+
+// Implementation of the GameEngine class method to load game rules from rules.txt, with default values and error handling
 
 void GameEngine::loadRules()
 {
@@ -1924,6 +1977,9 @@ void GameEngine::loadRules()
     }
     GameException::setPenalties(wrongTurnAmount, wrongWordAmount);
 }
+
+// Implementation of the GameEngine class method to load character data from characters.txt, with validation and error handling
+
 void GameEngine::loadCharacters()
 {
     ifstream fin("characters.txt");
@@ -2048,6 +2104,9 @@ void GameEngine::loadCharacters()
         }
     }
 }
+
+// Implementation of the GameEngine class method to load location data from locations.txt, with validation and error handling
+
 void GameEngine::loadLocations()
 {
     ifstream fin("locations.txt");
@@ -2140,6 +2199,9 @@ void GameEngine::loadLocations()
         }
     }
 }
+
+// Implementation of the GameEngine class method to load clue data from clue.txt, with validation and error handling
+
 void GameEngine::loadClues()
 {
     ifstream fin("clue.txt");
@@ -2233,6 +2295,9 @@ void GameEngine::loadClues()
         }
     }
 }
+
+// Implementation of the GameEngine class method to load about text from about.txt, with error handling
+
 void GameEngine::loadAbout()
 {
     ifstream fin("about.txt");
@@ -2252,6 +2317,9 @@ void GameEngine::loadAbout()
         throw DataException("about.txt: empty file");
     }
 }
+
+// Implementation of the GameEngine class method to load all game data, including rules, characters, locations, clues, and about text
+
 void GameEngine::loadAllData()
 {
     loadRules();
@@ -2330,6 +2398,9 @@ TileRack* GameEngine::getRack() const
 {
     return rack;
 }
+
+// Implementation of the GameEngine class method to retrieve a character by index, returning NULL if the index is out of bounds
+
 Character* GameEngine::getCharacter(int index) const
 {
     if (index >= 0 && index < CHARACTER_COUNT)

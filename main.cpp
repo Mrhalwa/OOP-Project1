@@ -1,6 +1,10 @@
 #include "heist.h"
 int main()
 {
+
+// Create a ScoreBoard instance and attach it to the GameEngine, then run the
+// game loop until the game state is Exit
+
     ScoreBoard board;
     GameEngine& engine = GameEngine::getInstance();
     engine.attachScoreBoard(&board);
