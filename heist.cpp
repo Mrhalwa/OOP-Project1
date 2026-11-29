@@ -1977,6 +1977,19 @@ void GameEngine::loadRules()
     }
     GameException::setPenalties(wrongTurnAmount, wrongWordAmount);
 }
+// Helper function to map a normalized role name to its index in GameEngine::ROLE_NAMES
+
+static int findRoleNameIndex(const string& normalizedRole)
+{
+    for (int r = 0; r < GameEngine::SUSPECT_COUNT; r++)
+    {
+        if (normalizedRole == TextUtil::normalizeRole(GameEngine::ROLE_NAMES[r]))
+        {
+            return r;
+        }
+    }
+    return -1;
+}
 
 // Implementation of the GameEngine class method to load character data from characters.txt, with validation and error handling
 
@@ -2073,15 +2086,7 @@ void GameEngine::loadCharacters()
         }
         else
         {
-            int roleIdx = -1;
-            for (int r = 0; r < 7; r++)
-            {
-                if (normRole == TextUtil::normalizeRole(ROLE_NAMES[r]))
-                {
-                    roleIdx = r;
-                    break;
-                }
-            }
+            int roleIdx = findRoleNameIndex(normRole);
             if (roleIdx == -1 || roleFound[roleIdx])
             {
                 fin.close();
@@ -2252,15 +2257,7 @@ void GameEngine::loadClues()
             throw DataException("clue.txt: wrong field count");
         }
         string normRole = TextUtil::normalizeRole(parts[0]);
-        int roleIdx = -1;
-        for (int r = 0; r < 7; r++)
-        {
-            if (normRole == TextUtil::normalizeRole(ROLE_NAMES[r]))
-            {
-                roleIdx = r;
-                break;
-            }
-        }
+        int roleIdx = findRoleNameIndex(normRole);
         if (roleIdx == -1 || roleFound[roleIdx])
         {
             fin.close();
