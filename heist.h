@@ -256,6 +256,7 @@ public:
     void loseCredibility(int amount);
     void useTurn();
     int getTurnsUsed() const;
+    int getRemainingTurns(int maxTurns) const;
 };
 
 // Suspect class representing a suspect character in the game
@@ -525,6 +526,7 @@ public:
     bool isSearched(int index) const;
     Clue search(int index);
     bool allSearched() const;
+    int getUnsearchedCount() const;
     void resetSearched();
     void display() const;
     int getLocationCount() const;

@@ -161,6 +161,18 @@ void Detective::set_cred(int new_cred)
     }
 }
 
+// Check how many turns the detective has remaining out of the max allowed
+
+int Detective::getRemainingTurns(int maxTurns) const
+{
+    int remaining = maxTurns - turnsUsed;
+    if (remaining < 0)
+    {
+        remaining = 0;
+    }
+    return remaining;
+}
+
 //Implementation of credibility and turns used by detectice
 
 int Detective::getCredibility() const
@@ -875,6 +887,21 @@ string Cottage::getLocationName(int index) const
         return string(locations[index].name);
     }
     return "";
+}
+
+// Count how many unsearched locations remain in the cottage
+
+int Cottage::getUnsearchedCount() const
+{
+    int remaining = 0;
+    for (int i = 0; i < locations.getSize(); i++)
+    {
+        if (!locations[i].searched && !locations[i].locSearchFlag)
+        {
+            remaining++;
+        }
+    }
+    return remaining;
 }
 
 // Display the menu of locations in the cottage, showing their names and search status
